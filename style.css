@@ -1,0 +1,107 @@
+body {
+  background: linear-gradient(to bottom, #47ade8, #47ade8);
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  padding: 40px;
+}
+
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  display: inline-block;
+}
+
+h1 {
+  color: #357fed;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+img {
+  width: 200px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+
+button {
+  padding: 10px 20px;
+  background: #47ade8;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff0f5;
+  border: 2px solid #528ff1;
+  border-radius: 15px;
+  padding: 20px;
+  z-index: 1000;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+.balloon-container {
+  position: fixed;
+  bottom: -150px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* So balloons don't block clicks */
+  overflow: hidden;
+  z-index: 1;
+}
+
+.balloon {
+  width: 40px;
+  height: 55px;
+  border-radius: 50% 50% 50% 50%;
+  position: absolute;
+  bottom: 0;
+  animation: float 8s linear infinite;
+  opacity: 0.8;
+}
+
+
+
+.balloon::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  width: 2px;
+  height: 20px;
+  background: #555;
+}
+
+.red { background: red; left: 20%; animation-delay: 0s; }
+.blue { background: blue; left: 40%; animation-delay: 1s; }
+.yellow { background: gold; left: 60%; animation-delay: 2s; }
+.green { background: limegreen; left: 80%; animation-delay: 3s; }
+
+
+
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+

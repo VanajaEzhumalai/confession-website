@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, #071021, #08111b);
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+  }
+  #countdown {
+    font-size: 48px;
+    margin-top: 40vh;
+  }
+  #main-content {
+    display: none;
+    padding: 20px;
+  }
+  img.photo {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    margin: 20px 0;
+  }
+  .balloon {
+    position: absolute;
+    bottom: -150px;
+    width: 50px;
+    height: 70px;
+    border-radius: 50%;
+    animation: floatUp 7s ease-in-out infinite;
+    opacity: 0.9;
+  }
+  .balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    width: 2px;
+    height: 20px;
+    background: rgba(255,255,255,0.4);
+    transform: translateX(-50%);
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(-6deg); }
+    50% { transform: translateY(-300px) rotate(6deg); }
+    100% { transform: translateY(0) rotate(-6deg); }
+  }
+  button {
+    background: linear-gradient(90deg, #ff6b81, #ff9f80);
+    color: #081121;
+    font-weight: bold;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  #feelingsModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-content {
+    background: #0b1220;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 700px;
+    text-align: left;
+  }
+</style>
+</head>
+<body>
+
+<!-- Countdown Screen -->
+<div id="countdown">Loading... 5</div>
+
+<!-- Main Birthday Content -->
+<div id="main-content">
+  <h1>🎉 Happy Birthday Madakaskar🎉</h1>
+  <img src="birthday.png" alt="Birthday Person" class="photo">
+  <p>May your day be filled with joy, laughter, and all the love you deserve ❤️</p>
+  <button onclick="openFeelings()">Something I’ve Been Wanting to Tell You 💝</button>
+</div>
+
+<!-- Feelings Modal -->
+<div id="feelingsModal">
+  <div class="modal-content">
+    <h2>My Heart’s Secret for You 💌</h2>
+    <p>So… you probably have no clue I’m about to send you this. Honestly, I’m not even sure if I should hit “send” or just fake a sudden Wi-Fi problem 😅📶. But here we are… 🙈💌
+
+Every time I see you, something ridiculous happens — my heart does this weird skip-a-beat thing 💓, my brain turns into mashed potatoes 🫠, and I completely forget what I was about to say. Basically, you are single-handedly ruining my concentration 😏💘. And for that one moment, the world goes quiet… except for my internal screaming: “OMG HE’S RIGHT THERE! 😳🔥”
+
+Now, before you start panicking, this is not some over-the-top Bollywood confession scene 🎬💃. I’m just saying… I like you. Like… a lot. And not just because you look like the hero who gets the slow-motion walk in every Netflix show 😍, but because you’ve got this vibe… this smile… this way of making everything feel better just by showing up. (Honestly, how dare you? 🙄💖)
+
+It’s been almost two years since I first saw you ⏳, and I’ve been so well-behaved — no cheesy pick-up lines, no loud dramatic declarations (you’re welcome). But keeping it all bottled up started feeling harder than admitting it… so here I am, risking maximum embarrassment and a lifetime of you teasing me about this. 🙃
+
+If you don’t like me back, it’s cool. Totally fine. I’ll just quietly scream into a pillow 🫠🛏️ and continue my “OMG HE’S RIGHT THERE!” moments in peace. If you do like me back… well… we’ll figure out later whether to thank destiny or blame it 😏💫.
+
+So please — don’t be mad, don’t make it awkward, and definitely don’t tell anyone 😳🤫… because this is strictly between us.
+
+And just in case you’re wondering — yes, I’m being serious. Well… mostly serious. Or maybe not. (You’ll never know 😇🙊).
+
+Anyway… just remember — somewhere in this world, there’s a girl (me 🙋‍♀️) who secretly cheers for you 🎉, smiles way too much when she sees you 😊💗, and definitely didn’t just send you a semi-romantic, semi-sarcastic love note that you’re 100% not allowed to forget. 💌💖✨
+
+</p>
+    <button onclick="sendResponse()">Send Response 💬</button>
+    <button onclick="closeFeelings()">Close</button>
+  </div>
+</div>
+
+<!-- Audio -->
+<audio id="secretMusic" src="birthday.weba"></audio>
+
+<!-- Balloons -->
+<div id="balloons-container"></div>
+
+<script>
+  // Countdown Logic
+  let count = 5;
+  const countdownEl = document.getElementById('countdown');
+  const mainContent = document.getElementById('main-content');
+//   const bgMusic = document.getElementById('bgMusic');
+  const secretMusic = document.getElementById('secretMusic');
+  
+  const timer = setInterval(() => {
+    countdownEl.textContent = `Loading... ${count}`;
+    count--;
+    if (count < 0) {
+      clearInterval(timer);
+      countdownEl.style.display = 'none';
+      mainContent.style.display = 'block';
+      startBalloons();
+      playMusic();
+    }
+  }, 1000);
+
+  // Balloons Generator
+  function startBalloons() {
+    const colors = ['#ff9aa2', '#ff6b81', '#ffd47a', '#b7f2ff', '#9ea4ff', '#ff8fc1'];
+    const container = document.getElementById('balloons-container');
+    for (let i = 0; i < 10; i++) {
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      b.style.left = Math.random() * 100 + '%';
+      b.style.background = colors[Math.floor(Math.random()*colors.length)];
+      b.style.animationDuration = (6 + Math.random() * 4) + 's';
+      container.appendChild(b);
+    }
+  }
+
+//   // Play Music with user interaction fallback
+//   function playMusic() {
+//     bgMusic.play().catch(() => {
+//       document.body.addEventListener('click', () => {
+//         bgMusic.play();
+//       }, { once: true });
+//     });
+//   }
+
+  // Modal Logic
+  function openFeelings() {
+    document.getElementById('feelingsModal').style.display = 'flex';
+    // bgMusic.pause();
+    secretMusic.currentTime = 0;
+    secretMusic.play().catch(() => {
+      document.body.addEventListener('click', () => {
+        secretMusic.play();
+      }, { once: true });
+    });
+  }
+  function closeFeelings() {
+    document.getElementById('feelingsModal').style.display = 'none';
+    secretMusic.pause();
+    // bgMusic.play().catch(()=>{});
+  }
+
+  function sendResponse() {
+  // Replace with your crush's phone number (with country code, no + sign)
+  let phone = "918754885240"; // example: 91 for India
+  let message = encodeURIComponent("Hey, I saw your birthday surprise page... ❤️");
+  window.open(`https://wa.me/${phone}?text=${message}`, "_blank");
+}
+</script>   
+
+</body>
+</html>
